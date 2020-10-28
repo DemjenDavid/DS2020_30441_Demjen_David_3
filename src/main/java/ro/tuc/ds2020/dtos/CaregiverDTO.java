@@ -19,14 +19,18 @@ import java.util.stream.Collectors;
 @ToString
 @EqualsAndHashCode
 public class CaregiverDTO extends RepresentationModel<CaregiverDTO>{
+    //Profile data
     private UUID id;
     private String name;
     private String address;
     private String gender;
     private Date birthDate;
-    private List<PatientDTO> patients = new ArrayList<>();
+    private List<PatientDTO> patients;
+
+    //Credential data
     private String email;
     private String password;
+
     private UserDTO userDTO;
 
     public CaregiverDTO(Caregiver caregiver)
@@ -36,8 +40,13 @@ public class CaregiverDTO extends RepresentationModel<CaregiverDTO>{
         this.address = caregiver.getAddress();
         this.gender = caregiver.getGender();
         this.birthDate = caregiver.getBirthDate();
-        this.userDTO = new UserDTO(caregiver.getUserCredential());
+        patients = new ArrayList<>();
         caregiver.getPatients().forEach(patient -> patients.add(new PatientDTO(patient)));
+
+        this.userDTO = new UserDTO(caregiver.getUserCredential());
+        this.email = caregiver.getUserCredential().getEmail(); //we'll see if this works
+        this.password = caregiver.getUserCredential().getPassword();
+
     }
 
     public CaregiverDTO(Caregiver caregiver, UserCredential user)
@@ -47,26 +56,44 @@ public class CaregiverDTO extends RepresentationModel<CaregiverDTO>{
         this.address = caregiver.getAddress();
         this.gender = caregiver.getGender();
         this.birthDate = caregiver.getBirthDate();
-        this.userDTO = new UserDTO(user);
+        patients = new ArrayList<>();
         caregiver.getPatients().forEach(patient -> patients.add(new PatientDTO(patient)));
+
+        this.userDTO = new UserDTO(user);
+        this.email = user.getEmail();
+        this.password = user.getPassword();
     }
 
     public Caregiver toEntity()
     {
-
         return new Caregiver(
           this.id,
           this.name,
           this.address,
           this.gender,
           this.birthDate,
+          (this.patients == null) ? new ArrayList<>() :
           this.patients.stream()
                 .map(PatientDTO::toEntity)
                 .collect(Collectors.toList()),
-          this.userDTO.toEntity()
+          (this.userDTO == null)? new UserCredential() : this.userDTO.toEntity()
         );
     }
 
+    public UserCredential extractUserCredential() {
+
+        UserCredential userCredential = new UserCredential(
+                this.id,
+                this.email,
+                this.password,
+                "caregiver",
+                null, null, this.toEntity()
+        );
+
+        userCredential.getCaregiver().setUserCredential(userCredential);
+
+        return userCredential;
+    }
 
 
 }

@@ -30,13 +30,16 @@ public class PatientDTO extends RepresentationModel<PatientDTO> {
     private String gender;
     private Date birthDate;
     private String medicalRecord;
-    private MedicalPlan medicalPlan;
-    private Caregiver caregiver;
-    private UserDTO userDTO;
+
     @NotNull
     private String email;
     @NotNull
     private String password;
+
+
+    private MedicalPlan medicalPlan;
+    private Caregiver caregiver;
+    private UserCredential userCredential;
 
     public PatientDTO(Patient patient)
     {
@@ -46,9 +49,9 @@ public class PatientDTO extends RepresentationModel<PatientDTO> {
         this.gender = patient.getGender();
         this.birthDate = patient.getBirthDate();
         this.medicalRecord = patient.getMedicalRecord();
-        this.medicalPlan = new MedicalPlan();
-        this.userDTO = new UserDTO(patient.getUserCredential());
-        this.caregiver = new Caregiver();
+        this.medicalPlan = patient.getMedicalPlan();
+        this.caregiver = patient.getCaregiver();
+        this.userCredential = patient.getUserCredential();
     }
 
     public PatientDTO(Patient patient, UserCredential userCredential)
@@ -59,12 +62,34 @@ public class PatientDTO extends RepresentationModel<PatientDTO> {
         this.gender = patient.getGender();
         this.birthDate = patient.getBirthDate();
         this.medicalRecord = patient.getMedicalRecord();
-        this.medicalPlan = new MedicalPlan();
-        this.userDTO = new UserDTO(userCredential);
-        this.caregiver = new Caregiver();
+        this.medicalPlan = patient.getMedicalPlan();
+        this.caregiver = patient.getCaregiver();
+        this.userCredential = userCredential;
     }
 
     public Patient toEntity(){
-        return new Patient();
+        return new Patient(
+                this.id,
+                this.name,
+                this.address,
+                this.gender,
+                this.birthDate,
+                this.medicalRecord,
+                this.medicalPlan,
+                this.caregiver,
+                this.userCredential
+        );
+    }
+
+    public UserCredential extractUserCredential() {
+
+        this.userCredential = new UserCredential(
+                this.id,
+                this.email,
+                this.password,
+                "patient",
+                null, this.toEntity(), null
+        );
+        return this.userCredential;
     }
 }

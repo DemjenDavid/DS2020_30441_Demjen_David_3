@@ -20,7 +20,8 @@ public class Doctor implements Serializable {
 //    @GenericGenerator(name = "uuid2", strategy = "uuid2")
 //    @Type( type = "uuid-binary")
     @Id
-    @Column(name = "user_credential_id")
+    @GeneratedValue(strategy = GenerationType.AUTO)
+    @Column(name = "id")
     private UUID id;
 
     @Column(name = "name", nullable = false)
@@ -29,12 +30,10 @@ public class Doctor implements Serializable {
     @Column(name = "address", nullable = false)
     private String address;
 
-    @Column(name = "birthDate", nullable = false)
+    @Column(name = "birthDate", nullable = true)
     private Date birthDate;
 
-    @OneToOne
-    @MapsId
-    @JoinColumn(name = "user_credential_id")
+    @OneToOne(mappedBy = "doctor")
     private UserCredential userCredential;
 
 }

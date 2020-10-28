@@ -33,7 +33,8 @@ public class UserDTO extends RepresentationModel<UserDTO> {
                 this.id,
                 this.email,
                 this.password,
-                this.role
+                this.role,
+                null, null, null
         );
     }
 

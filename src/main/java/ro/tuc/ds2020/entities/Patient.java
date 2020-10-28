@@ -15,9 +15,11 @@ import java.util.UUID;
 @Setter
 @ToString
 @Table(name ="patient")
-public class Patient implements Serializable {
+public class Patient implements Serializable{
+
     @Id
-    @Column(name = "user_credential_id")
+    @GeneratedValue(strategy = GenerationType.AUTO)
+    @Column(name = "id")
     private UUID id;
 
     @Column(name = "name", nullable = false)
@@ -29,10 +31,10 @@ public class Patient implements Serializable {
     @Column(name = "gender", nullable = false)
     private String gender;
 
-    @Column(name = "birthDate", nullable = false)
+    @Column(name = "birthDate", nullable = true)
     private Date birthDate;
 
-    @Column(name = "medical_record", nullable = false)
+    @Column(name = "medical_record", nullable = true)
     private String medicalRecord;
 
     @OneToOne(cascade = CascadeType.ALL)
@@ -42,9 +44,7 @@ public class Patient implements Serializable {
     @ManyToOne
     private Caregiver caregiver;
 
-    @OneToOne
-    @MapsId
-    @JoinColumn(name = "user_credential_id")
+    @OneToOne(mappedBy = "patient")
     private UserCredential userCredential;
 
 }
