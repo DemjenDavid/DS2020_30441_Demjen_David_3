@@ -2,13 +2,18 @@ package ro.tuc.ds2020.repositories;
 
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.stereotype.Repository;
-import ro.tuc.ds2020.entities.UserCredential;
+import ro.tuc.ds2020.entities.User;
 
+import java.util.List;
+import java.util.Optional;
 import java.util.UUID;
 
 @Repository
-public interface UserRepository extends JpaRepository<UserCredential, UUID> {
+public interface UserRepository extends JpaRepository<User, UUID> {
 
-    UserCredential findByEmail(String name);
+    User findByEmail(String name);
 
+    Optional<User> findById(UUID id);
+
+    List<User> findAllByRole(String role);
 }

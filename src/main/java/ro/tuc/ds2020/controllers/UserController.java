@@ -5,7 +5,8 @@ import org.springframework.hateoas.Link;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
-import ro.tuc.ds2020.dtos.UserDTO;
+import ro.tuc.ds2020.dtos.LoginDTO;
+import ro.tuc.ds2020.dtos.NewUserDTO;
 import ro.tuc.ds2020.services.UserService;
 
 import javax.validation.Valid;
@@ -17,7 +18,6 @@ import static org.springframework.hateoas.server.mvc.WebMvcLinkBuilder.methodOn;
 
 @RestController
 @CrossOrigin
-@RequestMapping(value = "/user_credential")
 public class UserController {
 
     private final UserService userService;
@@ -28,12 +28,12 @@ public class UserController {
         this.userService = userService;
     }
 
-    @GetMapping
-    public ResponseEntity<List<UserDTO>> getUsers()
+    @GetMapping(value = "/users")
+    public ResponseEntity<List<NewUserDTO>> getUsers()
     {
         try {
-            List<UserDTO> dtos = userService.findUsers();
-            for (UserDTO dto : dtos) {
+            List<NewUserDTO> dtos = userService.findUsers();
+            for (NewUserDTO dto : dtos) {
                 Link userLink = linkTo(methodOn(UserController.class)
                         .getUser(dto.getId())).withRel("userDetails");
                 dto.add(userLink);
@@ -45,16 +45,35 @@ public class UserController {
         }
     }
 
-    @GetMapping(value = "/{id}")
-    public ResponseEntity<UserDTO> getUser(@PathVariable("id") UUID personId) {
-        UserDTO dto = userService.findUserById(personId);
+    @GetMapping(value = "/users/{id}")
+    public ResponseEntity<NewUserDTO> getUser(@PathVariable("id") UUID personId) {
+        NewUserDTO dto = userService.findUserById(personId);
         return new ResponseEntity<>(dto, HttpStatus.OK);
     }
 
-    @PostMapping()
-    public ResponseEntity<UUID> insertProsumer(@Valid @RequestBody UserDTO userDTO){
-        UUID userId = userService.insert(userDTO);
-        return new ResponseEntity<>(userId, HttpStatus.CREATED);
+    @PostMapping(value = "/login")
+    public ResponseEntity<LoginDTO> login(
+            @Valid @RequestBody LoginDTO loginDTO
+    )
+    {
+        try{
+            loginDTO = userService.login(loginDTO);
+            return new ResponseEntity<>(loginDTO,HttpStatus.OK);
+        }
+        catch (Exception e)
+        {
+            return new ResponseEntity<>(new LoginDTO("Invalid email or password"), HttpStatus.BAD_REQUEST);
+        }
+//        return new ResponseEntity<>(new LoginDTO("Invalid request"), HttpStatus.BAD_REQUEST);
     }
+//
+//
+//    @PostMapping()
+//    public ResponseEntity<UUID> insertProsumer(@Valid @RequestBody NewUserDTO newUserDTO){
+//        UUID userId = userService.insert(newUserDTO);
+//        return new ResponseEntity<>(userId, HttpStatus.CREATED);
+//    }
+
+    //@RequestMapping(value = "/user_credential")
 
 }

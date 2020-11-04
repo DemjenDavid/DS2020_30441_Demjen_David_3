@@ -5,9 +5,7 @@ import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.validation.Errors;
 import org.springframework.web.bind.annotation.*;
-import ro.tuc.ds2020.dtos.CaregiverDTO;
-import ro.tuc.ds2020.dtos.DoctorDTO;
-import ro.tuc.ds2020.dtos.PatientDTO;
+import ro.tuc.ds2020.dtos.NewUserDTO;
 import ro.tuc.ds2020.services.RegisterService;
 
 import javax.validation.Valid;
@@ -32,9 +30,9 @@ public class IndexController {
         return new ResponseEntity<>("Medical APP is running...", HttpStatus.OK);
     }
 
-    @PostMapping(value = "/register_patient")
-    public ResponseEntity<String> registerPatient(
-            @Valid @RequestBody PatientDTO newPatient,
+    @PostMapping(value = "/register_user")
+    public ResponseEntity<String> registerUser(
+            @Valid @RequestBody NewUserDTO newUserDTO,
             Errors e
             )
     {
@@ -45,28 +43,9 @@ public class IndexController {
                     HttpStatus.BAD_REQUEST);
         }
 
-        UUID patientId =  registerService.insert(newPatient);
+        UUID userId =  registerService.insert(newUserDTO);
 
-        return new ResponseEntity<String>(patientId.toString(),HttpStatus.CREATED);
+        return new ResponseEntity<String>(userId.toString(),HttpStatus.CREATED);
     }
-
-    @PostMapping(value = "/register_caregiver")
-    public ResponseEntity<String> registerCaregiver(
-            @Valid @RequestBody CaregiverDTO newCaregiver
-    )
-    {
-        UUID caregiverId =  registerService.insert(newCaregiver);
-        return new ResponseEntity<>(caregiverId.toString(),HttpStatus.CREATED);
-    }
-
-    @PostMapping(value = "/register_doctor")
-    public ResponseEntity<String> registerDoctor(
-            @Valid @RequestBody DoctorDTO newDoctor
-    )
-    {
-        UUID doctorId =  registerService.insert(newDoctor);
-        return new ResponseEntity<>(doctorId.toString(),HttpStatus.CREATED);
-    }
-
 
 }
