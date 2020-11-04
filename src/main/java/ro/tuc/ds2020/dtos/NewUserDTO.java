@@ -38,6 +38,11 @@ public class NewUserDTO extends RepresentationModel<NewUserDTO> {
         this.birthDate = user.getBirthDate();
     }
 
+    public NewUserDTO(String john, String somewhere_else_street) {
+        this.name = john;
+        this.address = somewhere_else_street;
+    }
+
     public User toEntity()
     {
         return new User(
