@@ -63,4 +63,13 @@ public class MedicationService {
         }
         return new String("Medication not found");
     }
+
+
+    public MedicationDTO getMedication(UUID id) {
+        Optional<Medication> med = medicationRepository.findById(id);
+        if(med.isPresent())
+            return new MedicationDTO(med.get());
+
+        return new MedicationDTO();
+    }
 }

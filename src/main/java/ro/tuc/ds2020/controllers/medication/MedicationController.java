@@ -33,6 +33,18 @@ public class MedicationController {
         }
     }
 
+    @GetMapping(value = "/medication/{id}")
+    public ResponseEntity<MedicationDTO> getMedications(@PathVariable("id") UUID id) /// later ID could be used to check if user is allowed to do it
+    {
+        try{
+            MedicationDTO medication = medicationService.getMedication(id);
+            return new ResponseEntity<>(medication,HttpStatus.OK);
+        }
+        catch (Exception e)
+        {
+            return new ResponseEntity<>(null, HttpStatus.BAD_REQUEST);
+        }
+    }
     @PostMapping
     public ResponseEntity<UUID> addMedication(
             @Valid @RequestBody MedicationDTO med
