@@ -45,7 +45,7 @@ public class MedicationController {
             return new ResponseEntity<>(null, HttpStatus.BAD_REQUEST);
         }
     }
-    @PostMapping
+    @PostMapping(value = "/medication")
     public ResponseEntity<UUID> addMedication(
             @Valid @RequestBody MedicationDTO med
             )
