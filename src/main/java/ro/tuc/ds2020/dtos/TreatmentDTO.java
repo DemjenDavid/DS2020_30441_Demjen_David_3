@@ -2,13 +2,12 @@ package ro.tuc.ds2020.dtos;
 
 import lombok.*;
 import org.springframework.hateoas.RepresentationModel;
-import ro.tuc.ds2020.entities.Medication;
 import ro.tuc.ds2020.entities.PatientTreatment;
-import ro.tuc.ds2020.entities.User;
 
 import java.util.ArrayList;
 import java.util.List;
 import java.util.UUID;
+import java.util.stream.Collectors;
 
 @Builder
 @NoArgsConstructor
@@ -19,13 +18,13 @@ import java.util.UUID;
 @EqualsAndHashCode
 public class TreatmentDTO extends RepresentationModel<TreatmentDTO> {
     private UUID id;
-    private User userCredentialId;
+    private UUID userCredentialId;
     private String medicalRecord;
     private boolean medicalPlan;
-    private User doctorId;
-    private User caregiverId;
+    private UUID doctorId;
+    private UUID caregiverId;
     private String period;
-    private List<Medication> medications = new ArrayList<Medication>();
+    private List<MedicationDTO> medications = new ArrayList<>();
     private String errorMessage;
 
     public TreatmentDTO(String errorMessage)
@@ -35,27 +34,29 @@ public class TreatmentDTO extends RepresentationModel<TreatmentDTO> {
     public TreatmentDTO(PatientTreatment patientTreatment)
     {
         this.id = patientTreatment.getId();
-        this.userCredentialId = patientTreatment.getUserCredentialId();
+        this.userCredentialId = patientTreatment.getUserCredentialId().getId();
         this.medicalRecord = patientTreatment.getMedicalRecord();
-        this.doctorId = patientTreatment.getDoctorId();
-        this.caregiverId = patientTreatment.getCaregiverId();
+        this.doctorId = patientTreatment.getDoctorId().getId();
+        this.caregiverId = patientTreatment.getCaregiverId().getId();
         this.period = patientTreatment.getPeriod();
-        this.medications = patientTreatment.getMedications();
+        this.medications = patientTreatment.getMedications().stream().map(MedicationDTO::new).collect(Collectors.toList());
         this.errorMessage = new String("no errors");
         this.medicalPlan = patientTreatment.getMedicalPlanBool();
 
     }
 
     public PatientTreatment toEntity() {
+
+
         return new PatientTreatment(
                 null,
-                this.userCredentialId,
+                null,
                 this.medicalRecord,
                 this.medicalPlan,
-                this.doctorId,
-                this.caregiverId,
+                null,
+                null,
                 this.period,
-                this.medications
+                new ArrayList<>()
         );
     }
 }
