@@ -34,10 +34,10 @@ public class TreatmentDTO extends RepresentationModel<TreatmentDTO> {
     public TreatmentDTO(PatientTreatment patientTreatment)
     {
         this.id = patientTreatment.getId();
-        this.userCredentialId = patientTreatment.getUserCredentialId().getId();
+        this.userCredentialId =(patientTreatment.getUserCredentialId() != null) ? patientTreatment.getUserCredentialId().getId():null;
         this.medicalRecord = patientTreatment.getMedicalRecord();
-        this.doctorId = patientTreatment.getDoctorId().getId();
-        this.caregiverId = patientTreatment.getCaregiverId().getId();
+        this.doctorId = (patientTreatment.getDoctorId() != null) ? patientTreatment.getDoctorId().getId():null;
+        this.caregiverId = ( patientTreatment.getCaregiverId() != null) ? patientTreatment.getCaregiverId().getId(): null;
         this.period = patientTreatment.getPeriod();
         this.medications = patientTreatment.getMedications().stream().map(MedicationDTO::new).collect(Collectors.toList());
         this.errorMessage = new String("no errors");
