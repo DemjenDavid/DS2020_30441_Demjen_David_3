@@ -15,6 +15,7 @@ import java.util.UUID;
 @Getter
 @Setter
 @ToString
+@Table
 public class Medication implements Serializable {
     @Id
     @GeneratedValue(strategy = GenerationType.AUTO)
