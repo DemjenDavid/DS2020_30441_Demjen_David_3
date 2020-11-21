@@ -24,15 +24,14 @@ public class ActivityController {
             @PathVariable("id") UUID id
     )
     {
-        return new ResponseEntity<List<ActivityDTO>>(
+        return new ResponseEntity<>(
                 activityService.getActivitiesOf(id), HttpStatus.OK);
     }
     @GetMapping(value = "/activities")
     public ResponseEntity<List<ActivityDTO>> getActivities(
-            @PathVariable("id") UUID id
     )
     {
-        return new ResponseEntity<List<ActivityDTO>>(
+        return new ResponseEntity<>(
                 activityService.getActivities(), HttpStatus.OK);
     }
 

@@ -7,6 +7,7 @@ import ro.tuc.ds2020.entities.Activity;
 import ro.tuc.ds2020.repositories.ActivityRepository;
 import ro.tuc.ds2020.repositories.UserRepository;
 
+import java.util.ArrayList;
 import java.util.List;
 import java.util.UUID;
 import java.util.stream.Collectors;
@@ -20,11 +21,6 @@ public class ActivityService {
     @Autowired
     UserRepository userRepository;
 
-    public ActivityService(UserRepository userRepository,ActivityRepository activityRepository)
-    {
-        this.activityRepository = activityRepository;
-        this.userRepository = userRepository;
-    }
 
     public UUID insert(ActivityDTO activityDTO)
     {
@@ -34,10 +30,15 @@ public class ActivityService {
         activity = activityRepository.save(activity);
         return activity.getId();
     }
+
     public List<ActivityDTO> getActivitiesOf(UUID id)
     {
-        List<Activity> a =activityRepository.findAllByUserId(id);
-        return a.stream().map(ActivityDTO::new).collect(Collectors.toList());
+        if(userRepository.findById(id).isPresent())
+        {
+            List<Activity> a =activityRepository.findAllByUserId(userRepository.findById(id).get());
+            return a.stream().map(ActivityDTO::new).collect(Collectors.toList());
+        }
+        return new ArrayList<>();
     }
     public List<ActivityDTO> getActivities()
     {
