@@ -11,6 +11,22 @@
         <relativePath/> <!-- lookup parent from repository -->
     </parent>
 
+    <repositories>
+        <repository>
+            <id>gitlab-maven</id>
+            <url>https://gitlab.com/api/v4/projects/22931993/packages/maven</url>
+        </repository>
+    </repositories>
+    <distributionManagement>
+        <repository>
+            <id>gitlab-maven</id>
+            <url>https://gitlab.com/api/v4/projects/22931993/packages/maven</url>
+        </repository>
+        <snapshotRepository>
+            <id>gitlab-maven</id>
+            <url>https://gitlab.com/api/v4/projects/22931993/packages/maven</url>
+        </snapshotRepository>
+    </distributionManagement>
 
     <groupId>ro.tuc</groupId>
     <artifactId>DS2020_30441_Demjen_David_1_Backend</artifactId>
