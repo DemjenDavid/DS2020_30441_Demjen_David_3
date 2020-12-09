@@ -1,9 +1,9 @@
-package app;
+package ro.tuc.ds2020;
 
 
-import commons.MedicationException;
-import commons.MedicationReport;
-import commons.MedicationReportService;
+import ro.tuc.ds2020.commons.MedicationException;
+import ro.tuc.ds2020.commons.MedicationReport;
+import ro.tuc.ds2020.commons.MedicationReportService;
 import org.springframework.beans.BeansException;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.context.ApplicationContext;

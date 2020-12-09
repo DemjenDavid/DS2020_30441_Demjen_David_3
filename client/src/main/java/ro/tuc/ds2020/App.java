@@ -1,16 +1,11 @@
-package app;
+package ro.tuc.ds2020;
 
 
-import commons.MedicationException;
-import commons.MedicationReport;
-import commons.MedicationReportService;
-import org.springframework.beans.factory.annotation.Autowired;
+import ro.tuc.ds2020.commons.MedicationException;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
 import org.springframework.boot.builder.SpringApplicationBuilder;
 
 import javax.swing.*;
-import java.awt.*;
-import java.util.UUID;
 
 @SpringBootApplication
 public class App extends JFrame {
