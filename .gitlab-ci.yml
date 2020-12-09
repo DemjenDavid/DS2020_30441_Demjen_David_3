@@ -7,7 +7,7 @@ build:
   image: maven:3.3.9-jdk-8
   script:
     - mvn clean install
-    
+
 #    - cd rpc-commons/
 #    - mvn clean install
 #    - cd ..
@@ -46,5 +46,5 @@ deploy:
     - gem install dpl
     - gem install faraday -v 1.0.1
     - dpl --provider=heroku --app=ds-2020-demjen-david-1-backend --api-key=$HEROKU_API_KEY
-#  only:
-#    - master
+  only:
+    - deploy
