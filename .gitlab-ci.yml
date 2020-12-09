@@ -6,10 +6,12 @@ build:
   stage: build
   image: maven:3.3.9-jdk-8
   script:
-    - cd rpc-commons/
     - mvn clean install
-    - cd ..
-    - mvn clean install
+    -
+#    - cd rpc-commons/
+#    - mvn clean install
+#    - cd ..
+#    - mvn clean install
 #
 #test:
 #    stage: test

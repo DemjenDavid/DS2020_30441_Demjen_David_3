@@ -1,6 +1,6 @@
 package ro.tuc.ds2020.assignment3server;
 
-import commons.MedicationReportService;
+import ro.tuc.ds2020.commons.MedicationReportService;
 import org.springframework.beans.BeansException;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.autoconfigure.EnableAutoConfiguration;

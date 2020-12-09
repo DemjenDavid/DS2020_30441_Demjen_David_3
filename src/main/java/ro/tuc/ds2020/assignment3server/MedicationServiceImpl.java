@@ -1,8 +1,8 @@
 package ro.tuc.ds2020.assignment3server;
 
-import commons.MedicationException;
-import commons.MedicationReport;
-import commons.MedicationReportService;
+import ro.tuc.ds2020.commons.MedicationException;
+import ro.tuc.ds2020.commons.MedicationReport;
+import ro.tuc.ds2020.commons.MedicationReportService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Controller;
 import ro.tuc.ds2020.dtos.MedicationDTO;
