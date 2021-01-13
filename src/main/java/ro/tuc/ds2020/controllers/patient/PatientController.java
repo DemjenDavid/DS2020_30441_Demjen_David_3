@@ -6,6 +6,7 @@ import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 import ro.tuc.ds2020.dtos.LoginDTO;
 import ro.tuc.ds2020.dtos.TreatmentDTO;
+import ro.tuc.ds2020.services.FilteringService;
 import ro.tuc.ds2020.services.PatientService;
 
 import java.util.List;
@@ -17,11 +18,13 @@ import java.util.UUID;
 public class PatientController {
 
     PatientService patientService;
+    FilteringService filteringService;
 
     @Autowired
-    public PatientController(PatientService patientService)
+    public PatientController(PatientService patientService, FilteringService filteringService)
     {
         this.patientService = patientService;
+        this.filteringService = filteringService;
     }
 
     @GetMapping(value = "/medplan/{id}")
@@ -50,9 +53,13 @@ public class PatientController {
         return new ResponseEntity<>(patientService.updateMedicalPlan(id, treatmentUpdateDTO), HttpStatus.OK);
     }
 
-    @GetMapping(value = "/patients")
-    public ResponseEntity<List<LoginDTO>> getPatients()
+    @GetMapping(value = "/patients/{id}")
+    public ResponseEntity<List<LoginDTO>> getPatients(
+            @PathVariable(value = "id") UUID id
+    )
     {
+    //Filtering
+        if(filteringService.checkRights(id,new String("doctor"))||filteringService.checkRights(id,new String("caregiver"))){
         try {
             List<LoginDTO> patients = patientService.getPatients();
             return new ResponseEntity<>(patients, HttpStatus.OK);
@@ -60,6 +67,9 @@ public class PatientController {
         catch (Exception e){
             return new ResponseEntity<>(null,HttpStatus.BAD_REQUEST);
         }
+        }
+        else
+            return new ResponseEntity<>(null,HttpStatus.BAD_REQUEST);
     }
 
     @PutMapping(value = "/edit/{id}")
