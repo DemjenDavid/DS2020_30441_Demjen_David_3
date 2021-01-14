@@ -4,6 +4,7 @@ stages:
 
 
 variables:
+  APP_NAME: ds-2020-demjen-david-1-backend
   DB_IP: ec2-54-228-250-82.eu-west-1.compute.amazonaws.com
   DB_PORT: 5432
   DB_USER: nptuzccrafuanm
