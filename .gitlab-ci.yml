@@ -2,48 +2,36 @@ stages:
   - build
   - deploy
 
-build:
-  stage: build
-  image: maven:3.3.9-jdk-8
-  script:
-    - mvn clean install
-
-#    - cd rpc-commons/
-#    - mvn clean install
-#    - cd ..
-#    - mvn clean install
-#
-#test:
-#    stage: test
-#    image: maven:3.3.9-jdk-8
-#    script:
-#    - echo "Test DEMO app"
-#    - mvn test && mvn jacoco:report
-#    - cat target/site/jacoco/index.html | grep -o '.*'
-#    coverage: "/Total.*?([0-9]{1,3})%/"
-#
-#
-#checkstyle:
-#    stage: checkstyle
-#    image: maven:3.3.9-jdk-8
-#    script:
-#    - echo "Checkstyle DEMO app"
-#    - mvn checkstyle:check
 
 variables:
-    DB_IP: ec2-54-228-250-82.eu-west-1.compute.amazonaws.com
-    DB_PORT: 5432
-    DB_USER: nptuzccrafuanm
-    DB_PASSWORD: 7571571a2e3e8126092707565c4e4b93024aed2aaa8a8962c1fe4cebae25cb98
-    DB_DBNAME: db8j7chfu7hr7b
-    
-deploy:
-  stage: deploy
-  image: ruby:2.3
-  script:
-    - apt-get update -qy
-    - apt-get install -y ruby-dev
-    - gem install dpl
-    - gem install faraday -v 1.0.1
-    - dpl --provider=heroku --app=ds-2020-demjen-david-1-backend --api-key=$HEROKU_API_KEY
+  DB_IP: ec2-54-228-250-82.eu-west-1.compute.amazonaws.com
+  DB_PORT: 5432
+  DB_USER: nptuzccrafuanm
+  DB_PASSWORD: 7571571a2e3e8126092707565c4e4b93024aed2aaa8a8962c1fe4cebae25cb98
+  DB_DBNAME: db8j7chfu7hr7b
 
+build-image:
+  image: docker:latest
+  services:
+    - docker:dind
+  stage: build
+  script:
+    - docker login -u $CI_DEPLOY_USER -p $CI_DEPLOY_PASSWORD $CI_REGISTRY
+    - docker pull $CI_REGISTRY_IMAGE:latest || true
+    - docker build --cache-from $CI_REGISTRY_IMAGE:latest --tag $CI_REGISTRY_IMAGE:$CI_COMMIT_SHA --tag $CI_REGISTRY_IMAGE:latest .
+    - docker push $CI_REGISTRY_IMAGE:$CI_COMMIT_SHA
+    - docker push $CI_REGISTRY_IMAGE:latest
+
+
+deploy:
+  image: docker:latest
+  services:
+    - docker:dind
+  stage: deploy
+  script:
+    - docker login -u $CI_DEPLOY_USER -p $CI_DEPLOY_PASSWORD $CI_REGISTRY
+    - docker pull $CI_REGISTRY_IMAGE:latest
+    - docker tag $CI_REGISTRY_IMAGE:latest $HEROKU_REGISTRY_IMAGE:latest
+    - docker login --username=_ --password=$HEROKU_API_KEY $HEROKU_REGISTRY
+    - docker push $HEROKU_REGISTRY_IMAGE:latest
+    - docker run --rm -e HEROKU_API_KEY=$HEROKU_API_KEY wingrunr21/alpine-heroku-cli container:release web --app $APP_NAME
