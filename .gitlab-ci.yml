@@ -35,3 +35,7 @@ deploy:
     - docker login --username=_ --password=$HEROKU_API_KEY $HEROKU_REGISTRY
     - docker push $HEROKU_REGISTRY_IMAGE:latest
     - docker run --rm -e HEROKU_API_KEY=$HEROKU_API_KEY wingrunr21/alpine-heroku-cli container:release web --app $APP_NAME
+
+
+# user: gitlab+deploy-token-330093
+# pass: DqLzYsoM8oFBnDyjoEfo
